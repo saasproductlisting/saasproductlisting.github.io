@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIProductListing — Discover SaaS Products, Tools & Websites</title>
+<meta name="description" content="AIProductListing is a premium directory of SaaS products, AI tools, video tools and websites. Browse top websites, search by category, and submit your product.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a120c;--surface:#122016;--text:#eafff1;--muted:#93b8a0;--a1:#22c55e;--a2:#4ade80;--a3:#a3e635;--radius:12px}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid color-mix(in srgb,var(--text) 12%,transparent)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px;flex-wrap:wrap}
+.wordmark{font-size:30px;font-weight:900;letter-spacing:-.5px;background:linear-gradient(92deg,var(--a1),var(--a2),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav nav a{margin-left:22px;font-weight:600;color:var(--muted)} .nav nav a:hover{color:var(--text)}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;font-weight:700;background:linear-gradient(92deg,var(--a1),var(--a2));color:#fff;border:none;cursor:pointer;font-size:15px}
+.hero{text-align:center;padding:72px 0 44px;background:radial-gradient(600px 300px at 20% 0%,color-mix(in srgb,var(--a1) 22%,transparent),transparent),radial-gradient(600px 300px at 80% 0%,color-mix(in srgb,var(--a2) 22%,transparent),transparent)}
+.hero h1{font-size:clamp(34px,5.5vw,58px);line-height:1.08;letter-spacing:-1px;max-width:820px;margin:0 auto 16px}
+.hero h1 .grad{background:linear-gradient(92deg,var(--a1),var(--a2),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:18px;max-width:640px;margin:0 auto 28px}
+.searchbar{max-width:640px;margin:0 auto;display:flex;gap:10px}
+.searchbar input{flex:1;padding:16px 22px;border-radius:999px;border:1px solid color-mix(in srgb,var(--text) 18%,transparent);background:var(--surface);color:var(--text);font-size:16px;outline:none}
+.stats{display:flex;justify-content:center;gap:44px;margin-top:36px;flex-wrap:wrap}
+.stats b{font-size:26px;display:block} .stats span{color:var(--muted);font-size:14px}
+section{padding:52px 0}
+h2.sec{font-size:clamp(26px,4vw,38px);letter-spacing:-.5px;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:26px}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.pills button{padding:9px 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--text) 18%,transparent);background:var(--surface);color:var(--text);font-weight:600;cursor:pointer}
+.pills button.active{background:linear-gradient(92deg,var(--a1),var(--a2));color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-radius:var(--radius);padding:22px;transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column;gap:10px}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px color-mix(in srgb,var(--a1) 22%,transparent)}
+.card.own{border-color:color-mix(in srgb,var(--a2) 45%,transparent)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;min-height:44px}
+.logo{position:relative;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:transparent}
+.logo img{width:40px;height:40px;object-fit:contain;background:transparent;position:relative;z-index:1}
+.logo .initial{position:absolute;font-size:26px;font-weight:900}
+.rank{font-weight:800;color:var(--a2);font-size:14px}
+.card h3{font-size:19px} .card p{color:var(--muted);font-size:14.5px;flex:1}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.pill{padding:4px 11px;border-radius:999px;background:color-mix(in srgb,var(--a1) 14%,transparent);font-weight:700}
+.price{color:var(--muted);font-weight:600} .stars{color:#f59e0b;font-weight:800}
+.visit{font-weight:800;color:var(--a2)}
+.hidden{display:none!important}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.plan{background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-radius:var(--radius);padding:28px}
+.plan .amt{font-size:36px;font-weight:900;margin:10px 0}
+.plan ul{list-style:none;color:var(--muted);margin:14px 0 20px} .plan li{padding:5px 0}
+form.submit{background:var(--surface);border-radius:var(--radius);padding:30px;display:grid;gap:14px;max-width:680px;border:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
+form.submit input,form.submit select,form.submit textarea{padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--text) 18%,transparent);background:var(--bg);color:var(--text);font-size:15px;width:100%}
+details{background:var(--surface);border-radius:var(--radius);padding:18px 22px;margin-bottom:12px;border:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
+summary{font-weight:800;cursor:pointer} details p{color:var(--muted);margin-top:10px}
+footer{border-top:1px solid color-mix(in srgb,var(--text) 12%,transparent);padding:46px 0 34px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.foot a{display:block;padding:4px 0} .foot a:hover{color:var(--text)}
+.legal{max-width:820px} .legal h3{color:var(--text);margin:22px 0 6px}
+@media(max-width:640px){.searchbar{flex-direction:column}.stats{gap:24px}}
+</style></head><body>
+<header><div class="wrap nav">
+<a class="wordmark" href="#">AIProductListing</a>
+<nav><a href="#top-picks">Top Websites</a><a href="#browse">Browse</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="btn" href="#submit">Submit Product</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<h1>Discover the best <span class="grad">SaaS products</span> &amp; tools</h1>
+<p>AIProductListing curates 98 products across 14 categories — from AI and design to video tools and developer platforms. Search, compare and launch.</p>
+<div class="searchbar"><input id="search" type="search" placeholder="Search products, tools, websites…" aria-label="Search products"></div>
+<div class="stats"><div><b>98</b><span>Products listed</span></div><div><b>14</b><span>Categories</span></div><div><b>48</b><span>Top Websites</span></div><div><b>50</b><span>Famous products</span></div></div>
+</div></div>
+
+<section id="top-picks"><div class="wrap">
+<h2 class="sec">🔥 Top Websites</h2>
+<p class="sub">Hand-picked platforms and tools our community runs every day, ranked and updated weekly.</p>
+<div class="grid" id="ownGrid"><article class="card own" data-cat="Video Tools" data-search="snapstorysaver snapstorysaver.net video tools save snapchat and social stories before they expire.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=snapstorysaver.net&sz=128" alt="SnapStorySaver logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">S</span></span><span class="rank">#1</span></div>
+  <h3><a href="https://snapstorysaver.net/" target="_blank" rel="noopener">SnapStorySaver</a></h3>
+  <p>Save Snapchat and social stories before they expire.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://snapstorysaver.net/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="SaaS Directory" data-search="buildmysaas buildmysaas.online saas directory resources and listings for building your saas product.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=buildmysaas.online&sz=128" alt="BuildMySaaS logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">B</span></span><span class="rank">#2</span></div>
+  <h3><a href="https://buildmysaas.online/" target="_blank" rel="noopener">BuildMySaaS</a></h3>
+  <p>Resources and listings for building your SaaS product.</p>
+  <div class="meta"><span class="pill">SaaS Directory</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://buildmysaas.online/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="fbvideodown fbvideodown.net video tools fast facebook video downloader, no signup needed.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=fbvideodown.net&sz=128" alt="FBVideoDown logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">F</span></span><span class="rank">#3</span></div>
+  <h3><a href="https://fbvideodown.net/" target="_blank" rel="noopener">FBVideoDown</a></h3>
+  <p>Fast Facebook video downloader, no signup needed.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://fbvideodown.net/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="AI Tools" data-search="creenai creenai.top ai tools ai tools and creative apps collected in one directory.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=creenai.top&sz=128" alt="CreenAI logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">C</span></span><span class="rank">#4</span></div>
+  <h3><a href="https://creenai.top/" target="_blank" rel="noopener">CreenAI</a></h3>
+  <p>AI tools and creative apps collected in one directory.</p>
+  <div class="meta"><span class="pill">AI Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://creenai.top/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="SaaS Directory" data-search="fazier fazier.online saas directory launch platform for startups and indie products.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=fazier.online&sz=128" alt="Fazier logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">F</span></span><span class="rank">#5</span></div>
+  <h3><a href="https://fazier.online/" target="_blank" rel="noopener">Fazier</a></h3>
+  <p>Launch platform for startups and indie products.</p>
+  <div class="meta"><span class="pill">SaaS Directory</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://fazier.online/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="ssstiktokdownloader ssstiktokdownloader.com video tools save tiktok videos in hd, no watermark.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=ssstiktokdownloader.com&sz=128" alt="SSSTikTokDownloader logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">S</span></span><span class="rank">#6</span></div>
+  <h3><a href="https://ssstiktokdownloader.com/" target="_blank" rel="noopener">SSSTikTokDownloader</a></h3>
+  <p>Save TikTok videos in HD, no watermark.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://ssstiktokdownloader.com/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="instavideodl instavideodl.com video tools instagram video downloader for reels and posts.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=instavideodl.com&sz=128" alt="InstaVideoDL logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">I</span></span><span class="rank">#7</span></div>
+  <h3><a href="https://instavideodl.com/" target="_blank" rel="noopener">InstaVideoDL</a></h3>
+  <p>Instagram video downloader for reels and posts.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://instavideodl.com/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="fbvideodownload fbvideodownload.net video tools save facebook videos and reels to your device.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=fbvideodownload.net&sz=128" alt="FBVideoDownload logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">F</span></span><span class="rank">#8</span></div>
+  <h3><a href="https://fbvideodownload.net/" target="_blank" rel="noopener">FBVideoDownload</a></h3>
+  <p>Save Facebook videos and reels to your device.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://fbvideodownload.net/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="SaaS Directory" data-search="saashunt saashunt.online saas directory hunt the newest saas products every week.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=saashunt.online&sz=128" alt="SaaSHunt logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">S</span></span><span class="rank">#9</span></div>
+  <h3><a href="https://saashunt.online/" target="_blank" rel="noopener">SaaSHunt</a></h3>
+  <p>Hunt the newest SaaS products every week.</p>
+  <div class="meta"><span class="pill">SaaS Directory</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://saashunt.online/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="turbodownloadz turbodownloadz.com video tools turbo-fast downloads for videos and media.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=turbodownloadz.com&sz=128" alt="TurboDownloadz logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">T</span></span><span class="rank">#10</span></div>
+  <h3><a href="https://turbodownloadz.com/" target="_blank" rel="noopener">TurboDownloadz</a></h3>
+  <p>Turbo-fast downloads for videos and media.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://turbodownloadz.com/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="pinterestgrab pinterestgrab.com video tools grab pinterest videos and images easily.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=pinterestgrab.com&sz=128" alt="PinterestGrab logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">P</span></span><span class="rank">#11</span></div>
+  <h3><a href="https://pinterestgrab.com/" target="_blank" rel="noopener">PinterestGrab</a></h3>
+  <p>Grab Pinterest videos and images easily.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://pinterestgrab.com/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="SaaS Directory" data-search="apphunt apphunt.store saas directory hunt for fresh apps and launch your own product.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=apphunt.store&sz=128" alt="AppHunt logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">A</span></span><span class="rank">#12</span></div>
+  <h3><a href="https://apphunt.store/" target="_blank" rel="noopener">AppHunt</a></h3>
+  <p>Hunt for fresh apps and launch your own product.</p>
+  <div class="meta"><span class="pill">SaaS Directory</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://apphunt.store/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="pvstory pvstory.me video tools view and save stories from social platforms.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=pvstory.me&sz=128" alt="PVStory logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">P</span></span><span class="rank">#13</span></div>
+  <h3><a href="https://pvstory.me/" target="_blank" rel="noopener">PVStory</a></h3>
+  <p>View and save stories from social platforms.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://pvstory.me/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="SaaS Directory" data-search="listyourapp lisyourapp.site saas directory list your app and get discovered by early users.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=lisyourapp.site&sz=128" alt="ListYourApp logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">L</span></span><span class="rank">#14</span></div>
+  <h3><a href="https://lisyourapp.site/" target="_blank" rel="noopener">ListYourApp</a></h3>
+  <p>List your app and get discovered by early users.</p>
+  <div class="meta"><span class="pill">SaaS Directory</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://lisyourapp.site/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="SaaS Directory" data-search="saasboard saasboard.site saas directory a weekly board of new saas launches and tools.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=saasboard.site&sz=128" alt="SaaSBoard logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">S</span></span><span class="rank">#15</span></div>
+  <h3><a href="https://saasboard.site/" target="_blank" rel="noopener">SaaSBoard</a></h3>
+  <p>A weekly board of new SaaS launches and tools.</p>
+  <div class="meta"><span class="pill">SaaS Directory</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://saasboard.site/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="SaaS Directory" data-search="listyouridea listyouridea.space saas directory share and validate your startup idea with the community.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=listyouridea.space&sz=128" alt="ListYourIdea logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">L</span></span><span class="rank">#16</span></div>
+  <h3><a href="https://listyouridea.space/" target="_blank" rel="noopener">ListYourIdea</a></h3>
+  <p>Share and validate your startup idea with the community.</p>
+  <div class="meta"><span class="pill">SaaS Directory</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://listyouridea.space/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="snapinstadl snapinstadl.com video tools download instagram media quickly and free.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=snapinstadl.com&sz=128" alt="SnapInstaDL logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">S</span></span><span class="rank">#17</span></div>
+  <h3><a href="https://snapinstadl.com/" target="_blank" rel="noopener">SnapInstaDL</a></h3>
+  <p>Download Instagram media quickly and free.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://snapinstadl.com/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="tiktokvideodl tiktokvideodl.com video tools download tiktok videos and audio easily.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=tiktokvideodl.com&sz=128" alt="TikTokVideoDL logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">T</span></span><span class="rank">#18</span></div>
+  <h3><a href="https://tiktokvideodl.com/" target="_blank" rel="noopener">TikTokVideoDL</a></h3>
+  <p>Download TikTok videos and audio easily.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://tiktokvideodl.com/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="instavideosaver instavideosaver.net video tools download instagram videos, reels and stories.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=instavideosaver.net&sz=128" alt="InstaVideoSaver logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">I</span></span><span class="rank">#19</span></div>
+  <h3><a href="https://instavideosaver.net/" target="_blank" rel="noopener">InstaVideoSaver</a></h3>
+  <p>Download Instagram videos, reels and stories.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://instavideosaver.net/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="anyvideosaver anyvideosaver.net video tools save videos from social platforms in a few clicks.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=anyvideosaver.net&sz=128" alt="AnyVideoSaver logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">A</span></span><span class="rank">#20</span></div>
+  <h3><a href="https://anyvideosaver.net/" target="_blank" rel="noopener">AnyVideoSaver</a></h3>
+  <p>Save videos from social platforms in a few clicks.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://anyvideosaver.net/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="SaaS Directory" data-search="topwebsites topwebsites.store saas directory a ranked collection of top websites and online tools.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=topwebsites.store&sz=128" alt="TopWebsites logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">T</span></span><span class="rank">#21</span></div>
+  <h3><a href="https://topwebsites.store/" target="_blank" rel="noopener">TopWebsites</a></h3>
+  <p>A ranked collection of top websites and online tools.</p>
+  <div class="meta"><span class="pill">SaaS Directory</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://topwebsites.store/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="savetiktokvideo savetiktokvideo.co video tools save tiktok videos offline in one click.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=savetiktokvideo.co&sz=128" alt="SaveTikTokVideo logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">S</span></span><span class="rank">#22</span></div>
+  <h3><a href="https://savetiktokvideo.co/" target="_blank" rel="noopener">SaveTikTokVideo</a></h3>
+  <p>Save TikTok videos offline in one click.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://savetiktokvideo.co/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="SaaS Directory" data-search="founderlist founderlist.store saas directory products and tools built by founders, for founders.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=founderlist.store&sz=128" alt="FounderList logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">F</span></span><span class="rank">#23</span></div>
+  <h3><a href="https://founderlist.store/" target="_blank" rel="noopener">FounderList</a></h3>
+  <p>Products and tools built by founders, for founders.</p>
+  <div class="meta"><span class="pill">SaaS Directory</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://founderlist.store/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="SaaS Directory" data-search="saasworld saasworld.store saas directory explore saas products from around the world in one place.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=saasworld.store&sz=128" alt="SaaSWorld logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">S</span></span><span class="rank">#24</span></div>
+  <h3><a href="https://saasworld.store/" target="_blank" rel="noopener">SaaSWorld</a></h3>
+  <p>Explore SaaS products from around the world in one place.</p>
+  <div class="meta"><span class="pill">SaaS Directory</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://saasworld.store/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="tiktokdownload tiktokdownload.me video tools download tiktok videos fast and free.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=tiktokdownload.me&sz=128" alt="TikTokDownload logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">T</span></span><span class="rank">#25</span></div>
+  <h3><a href="https://tiktokdownload.me/" target="_blank" rel="noopener">TikTokDownload</a></h3>
+  <p>Download TikTok videos fast and free.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://tiktokdownload.me/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="titktokdownloader titktokdownloader.com video tools download tiktok videos in original quality.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=titktokdownloader.com&sz=128" alt="TitkTokDownloader logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">T</span></span><span class="rank">#26</span></div>
+  <h3><a href="https://titktokdownloader.com/" target="_blank" rel="noopener">TitkTokDownloader</a></h3>
+  <p>Download TikTok videos in original quality.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://titktokdownloader.com/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="SaaS Directory" data-search="listmysaas listmysaas.xyz saas directory list your saas product and grow your visibility.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=listmysaas.xyz&sz=128" alt="ListMySaaS logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">L</span></span><span class="rank">#27</span></div>
+  <h3><a href="https://listmysaas.xyz/" target="_blank" rel="noopener">ListMySaaS</a></h3>
+  <p>List your SaaS product and grow your visibility.</p>
+  <div class="meta"><span class="pill">SaaS Directory</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://listmysaas.xyz/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="AI Tools" data-search="aidirectories aidirectories.online ai tools directory of ai tools and ai product listings.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=aidirectories.online&sz=128" alt="AIDirectories logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">A</span></span><span class="rank">#28</span></div>
+  <h3><a href="https://aidirectories.online/" target="_blank" rel="noopener">AIDirectories</a></h3>
+  <p>Directory of AI tools and AI product listings.</p>
+  <div class="meta"><span class="pill">AI Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://aidirectories.online/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="fbvideodl fbvideodl.net video tools download facebook videos in hd quality for free.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=fbvideodl.net&sz=128" alt="FBVideoDL logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">F</span></span><span class="rank">#29</span></div>
+  <h3><a href="https://fbvideodl.net/" target="_blank" rel="noopener">FBVideoDL</a></h3>
+  <p>Download Facebook videos in HD quality for free.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://fbvideodl.net/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="tiktoksave tiktoksave.net video tools save tiktok videos to your phone or computer.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=tiktoksave.net&sz=128" alt="TikTokSave logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">T</span></span><span class="rank">#30</span></div>
+  <h3><a href="https://tiktoksave.net/" target="_blank" rel="noopener">TikTokSave</a></h3>
+  <p>Save TikTok videos to your phone or computer.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://tiktoksave.net/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="anydocdownloader anydocdownloader.com video tools download documents from popular document-sharing platforms.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=anydocdownloader.com&sz=128" alt="AnyDocDownloader logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">A</span></span><span class="rank">#31</span></div>
+  <h3><a href="https://anydocdownloader.com/" target="_blank" rel="noopener">AnyDocDownloader</a></h3>
+  <p>Download documents from popular document-sharing platforms.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://anydocdownloader.com/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="ssstiktokdown ssstiktokdown.com video tools tiktok downloader for videos without watermark.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=ssstiktokdown.com&sz=128" alt="SSSTikTokDown logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">S</span></span><span class="rank">#32</span></div>
+  <h3><a href="https://ssstiktokdown.com/" target="_blank" rel="noopener">SSSTikTokDown</a></h3>
+  <p>TikTok downloader for videos without watermark.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://ssstiktokdown.com/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="SaaS Directory" data-search="launchproduct launchproduct.online saas directory launch your product to an audience of early adopters.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=launchproduct.online&sz=128" alt="LaunchProduct logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">L</span></span><span class="rank">#33</span></div>
+  <h3><a href="https://launchproduct.online/" target="_blank" rel="noopener">LaunchProduct</a></h3>
+  <p>Launch your product to an audience of early adopters.</p>
+  <div class="meta"><span class="pill">SaaS Directory</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://launchproduct.online/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="savefbvideo savefbvideo.net video tools simple tool to save facebook videos offline.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=savefbvideo.net&sz=128" alt="SaveFBVideo logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">S</span></span><span class="rank">#34</span></div>
+  <h3><a href="https://savefbvideo.net/" target="_blank" rel="noopener">SaveFBVideo</a></h3>
+  <p>Simple tool to save Facebook videos offline.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://savefbvideo.net/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="tikvideodl tikvideodl.com video tools tiktok video downloader with hd support.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=tikvideodl.com&sz=128" alt="TikVideoDL logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">T</span></span><span class="rank">#35</span></div>
+  <h3><a href="https://tikvideodl.com/" target="_blank" rel="noopener">TikVideoDL</a></h3>
+  <p>TikTok video downloader with HD support.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://tikvideodl.com/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="pinterestvideodl pinterestvideodl.com video tools pinterest video downloader for pins and boards.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=pinterestvideodl.com&sz=128" alt="PinterestVideoDL logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">P</span></span><span class="rank">#36</span></div>
+  <h3><a href="https://pinterestvideodl.com/" target="_blank" rel="noopener">PinterestVideoDL</a></h3>
+  <p>Pinterest video downloader for pins and boards.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://pinterestvideodl.com/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="snaptiktok snaptiktok.pro video tools download tiktok videos without watermark.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=snaptiktok.pro&sz=128" alt="SnapTikTok logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">S</span></span><span class="rank">#37</span></div>
+  <h3><a href="https://snaptiktok.pro/" target="_blank" rel="noopener">SnapTikTok</a></h3>
+  <p>Download TikTok videos without watermark.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://snaptiktok.pro/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="SaaS Directory" data-search="launchnest launchnest.live saas directory a nest for new product launches and indie makers.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=launchnest.live&sz=128" alt="LaunchNest logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">L</span></span><span class="rank">#38</span></div>
+  <h3><a href="https://launchnest.live/" target="_blank" rel="noopener">LaunchNest</a></h3>
+  <p>A nest for new product launches and indie makers.</p>
+  <div class="meta"><span class="pill">SaaS Directory</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://launchnest.live/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="SaaS Directory" data-search="productshelf productshelf.online saas directory discover new products shelved by category and use case.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=productshelf.online&sz=128" alt="ProductShelf logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">P</span></span><span class="rank">#39</span></div>
+  <h3><a href="https://productshelf.online/" target="_blank" rel="noopener">ProductShelf</a></h3>
+  <p>Discover new products shelved by category and use case.</p>
+  <div class="meta"><span class="pill">SaaS Directory</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://productshelf.online/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Design" data-search="macwallspace macwallspace.online design beautiful wallpapers and spaces for your mac desktop.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=macwallspace.online&sz=128" alt="MacWallSpace logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">M</span></span><span class="rank">#40</span></div>
+  <h3><a href="https://macwallspace.online/" target="_blank" rel="noopener">MacWallSpace</a></h3>
+  <p>Beautiful wallpapers and spaces for your Mac desktop.</p>
+  <div class="meta"><span class="pill">Design</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://macwallspace.online/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="SaaS Directory" data-search="toolcatalog toolcatalog.online saas directory browse a curated catalog of online tools and software.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=toolcatalog.online&sz=128" alt="ToolCatalog logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">T</span></span><span class="rank">#41</span></div>
+  <h3><a href="https://toolcatalog.online/" target="_blank" rel="noopener">ToolCatalog</a></h3>
+  <p>Browse a curated catalog of online tools and software.</p>
+  <div class="meta"><span class="pill">SaaS Directory</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://toolcatalog.online/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="tiktokdownloaderfree tiktokdownloaderfree.com video tools free tiktok video downloader, no watermark.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=tiktokdownloaderfree.com&sz=128" alt="TikTokDownloaderFree logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">T</span></span><span class="rank">#42</span></div>
+  <h3><a href="https://tiktokdownloaderfree.com/" target="_blank" rel="noopener">TikTokDownloaderFree</a></h3>
+  <p>Free TikTok video downloader, no watermark.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://tiktokdownloaderfree.com/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="SaaS Directory" data-search="launchyoursaas launchyoursaas.pro saas directory launch your saas and reach your first real users.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=launchyoursaas.pro&sz=128" alt="LaunchYourSaaS logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">L</span></span><span class="rank">#43</span></div>
+  <h3><a href="https://launchyoursaas.pro/" target="_blank" rel="noopener">LaunchYourSaaS</a></h3>
+  <p>Launch your SaaS and reach your first real users.</p>
+  <div class="meta"><span class="pill">SaaS Directory</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://launchyoursaas.pro/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="tiktokvideodownload tiktokvideodownload.live video tools live-fast tiktok downloads without watermark.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=tiktokvideodownload.live&sz=128" alt="TikTokVideoDownload logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">T</span></span><span class="rank">#44</span></div>
+  <h3><a href="https://tiktokvideodownload.live/" target="_blank" rel="noopener">TikTokVideoDownload</a></h3>
+  <p>Live-fast TikTok downloads without watermark.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://tiktokvideodownload.live/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="sssinstaa sssinstaa.com video tools save instagram photos, videos and stories easily.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=sssinstaa.com&sz=128" alt="SSSInstaa logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">S</span></span><span class="rank">#45</span></div>
+  <h3><a href="https://sssinstaa.com/" target="_blank" rel="noopener">SSSInstaa</a></h3>
+  <p>Save Instagram photos, videos and stories easily.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://sssinstaa.com/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Web Tools" data-search="screen tester screentester.tools web tools free online screen and monitor tests: dead pixels, refresh rate, colors and more.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=screentester.tools&sz=128" alt="Screen Tester logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">S</span></span><span class="rank">#46</span></div>
+  <h3><a href="https://screentester.tools/" target="_blank" rel="noopener">Screen Tester</a></h3>
+  <p>Free online screen and monitor tests: dead pixels, refresh rate, colors and more.</p>
+  <div class="meta"><span class="pill">Web Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://screentester.tools/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="Video Tools" data-search="spotysaver spotysaver.com video tools save spotify tracks and playlists for offline listening.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=spotysaver.com&sz=128" alt="SpotySaver logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">S</span></span><span class="rank">#47</span></div>
+  <h3><a href="https://spotysaver.com/" target="_blank" rel="noopener">SpotySaver</a></h3>
+  <p>Save Spotify tracks and playlists for offline listening.</p>
+  <div class="meta"><span class="pill">Video Tools</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://spotysaver.com/" target="_blank" rel="noopener">Visit website →</a>
+</article>
+<article class="card own" data-cat="SaaS Directory" data-search="listsaas listsaas.app saas directory the saas launch directory for makers and founders.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=listsaas.app&sz=128" alt="ListSaaS logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">L</span></span><span class="rank">#48</span></div>
+  <h3><a href="https://listsaas.app/" target="_blank" rel="noopener">ListSaaS</a></h3>
+  <p>The SaaS launch directory for makers and founders.</p>
+  <div class="meta"><span class="pill">SaaS Directory</span><span class="price">Free</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://listsaas.app/" target="_blank" rel="noopener">Visit website →</a>
+</article></div>
+</div></section>
+
+<section id="browse"><div class="wrap">
+<h2 class="sec">Browse famous products</h2>
+<p class="sub">Well-known SaaS and tools across 14 categories. Filter by category or search above.</p>
+<div class="pills" id="pills"><button class="active" data-cat="All">All</button><button data-cat="AI">AI</button><button data-cat="AI Tools">AI Tools</button><button data-cat="Analytics">Analytics</button><button data-cat="Automation">Automation</button><button data-cat="Communication">Communication</button><button data-cat="Design">Design</button><button data-cat="Developer Tools">Developer Tools</button><button data-cat="E-commerce">E-commerce</button><button data-cat="Finance">Finance</button><button data-cat="Marketing">Marketing</button><button data-cat="Productivity">Productivity</button><button data-cat="SaaS Directory">SaaS Directory</button><button data-cat="Video Tools">Video Tools</button><button data-cat="Web Tools">Web Tools</button></div>
+<div class="grid" id="famousGrid"><article class="card" data-cat="Marketing" data-search="mailchimp mailchimp.com marketing email marketing and automation for small business.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=mailchimp.com&sz=128" alt="Mailchimp logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">M</span></span></div>
+  <h3><a href="https://mailchimp.com/" target="_blank" rel="nofollow noopener">Mailchimp</a></h3>
+  <p>Email marketing and automation for small business.</p>
+  <div class="meta"><span class="pill">Marketing</span><span class="price">Freemium</span><span class="stars">★ 4.5</span></div>
+  <a class="visit" href="https://mailchimp.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Productivity" data-search="clickup clickup.com productivity all-in-one productivity and project platform.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=clickup.com&sz=128" alt="ClickUp logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">C</span></span></div>
+  <h3><a href="https://clickup.com/" target="_blank" rel="nofollow noopener">ClickUp</a></h3>
+  <p>All-in-one productivity and project platform.</p>
+  <div class="meta"><span class="pill">Productivity</span><span class="price">Freemium</span><span class="stars">★ 4.6</span></div>
+  <a class="visit" href="https://clickup.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Automation" data-search="ifttt ifttt.com automation automate apps and smart devices.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=ifttt.com&sz=128" alt="IFTTT logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">I</span></span></div>
+  <h3><a href="https://ifttt.com/" target="_blank" rel="nofollow noopener">IFTTT</a></h3>
+  <p>Automate apps and smart devices.</p>
+  <div class="meta"><span class="pill">Automation</span><span class="price">Freemium</span><span class="stars">★ 4.4</span></div>
+  <a class="visit" href="https://ifttt.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Analytics" data-search="posthog posthog.com analytics open-source product analytics suite.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=posthog.com&sz=128" alt="PostHog logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">P</span></span></div>
+  <h3><a href="https://posthog.com/" target="_blank" rel="nofollow noopener">PostHog</a></h3>
+  <p>Open-source product analytics suite.</p>
+  <div class="meta"><span class="pill">Analytics</span><span class="price">Freemium</span><span class="stars">★ 4.7</span></div>
+  <a class="visit" href="https://posthog.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="E-commerce" data-search="gumroad gumroad.com e-commerce sell digital products directly to your audience.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=gumroad.com&sz=128" alt="Gumroad logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">G</span></span></div>
+  <h3><a href="https://gumroad.com/" target="_blank" rel="nofollow noopener">Gumroad</a></h3>
+  <p>Sell digital products directly to your audience.</p>
+  <div class="meta"><span class="pill">E-commerce</span><span class="price">Freemium</span><span class="stars">★ 4.6</span></div>
+  <a class="visit" href="https://gumroad.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Marketing" data-search="buffer buffer.com marketing social media scheduling and analytics.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=buffer.com&sz=128" alt="Buffer logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">B</span></span></div>
+  <h3><a href="https://buffer.com/" target="_blank" rel="nofollow noopener">Buffer</a></h3>
+  <p>Social media scheduling and analytics.</p>
+  <div class="meta"><span class="pill">Marketing</span><span class="price">Freemium</span><span class="stars">★ 4.5</span></div>
+  <a class="visit" href="https://buffer.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Communication" data-search="slack slack.com communication team messaging and collaboration hub.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=slack.com&sz=128" alt="Slack logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">S</span></span></div>
+  <h3><a href="https://slack.com/" target="_blank" rel="nofollow noopener">Slack</a></h3>
+  <p>Team messaging and collaboration hub.</p>
+  <div class="meta"><span class="pill">Communication</span><span class="price">Freemium</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://slack.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Productivity" data-search="trello trello.com productivity kanban boards for organizing any project.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=trello.com&sz=128" alt="Trello logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">T</span></span></div>
+  <h3><a href="https://trello.com/" target="_blank" rel="nofollow noopener">Trello</a></h3>
+  <p>Kanban boards for organizing any project.</p>
+  <div class="meta"><span class="pill">Productivity</span><span class="price">Freemium</span><span class="stars">★ 4.6</span></div>
+  <a class="visit" href="https://trello.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Finance" data-search="paypal paypal.com finance send and receive payments worldwide.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=paypal.com&sz=128" alt="PayPal logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">P</span></span></div>
+  <h3><a href="https://paypal.com/" target="_blank" rel="nofollow noopener">PayPal</a></h3>
+  <p>Send and receive payments worldwide.</p>
+  <div class="meta"><span class="pill">Finance</span><span class="price">Freemium</span><span class="stars">★ 4.5</span></div>
+  <a class="visit" href="https://paypal.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Design" data-search="adobe express adobe.com design quick design and content creation by adobe.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=adobe.com&sz=128" alt="Adobe Express logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">A</span></span></div>
+  <h3><a href="https://adobe.com/" target="_blank" rel="nofollow noopener">Adobe Express</a></h3>
+  <p>Quick design and content creation by Adobe.</p>
+  <div class="meta"><span class="pill">Design</span><span class="price">Freemium</span><span class="stars">★ 4.5</span></div>
+  <a class="visit" href="https://adobe.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Developer Tools" data-search="vercel vercel.com developer tools deploy frontend apps with zero config.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=vercel.com&sz=128" alt="Vercel logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">V</span></span></div>
+  <h3><a href="https://vercel.com/" target="_blank" rel="nofollow noopener">Vercel</a></h3>
+  <p>Deploy frontend apps with zero config.</p>
+  <div class="meta"><span class="pill">Developer Tools</span><span class="price">Freemium</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://vercel.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Communication" data-search="zoom zoom.us communication video meetings, webinars and chat.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=zoom.us&sz=128" alt="Zoom logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">Z</span></span></div>
+  <h3><a href="https://zoom.us/" target="_blank" rel="nofollow noopener">Zoom</a></h3>
+  <p>Video meetings, webinars and chat.</p>
+  <div class="meta"><span class="pill">Communication</span><span class="price">Freemium</span><span class="stars">★ 4.7</span></div>
+  <a class="visit" href="https://zoom.us/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="AI" data-search="gemini gemini.google.com ai google&#x27;s multimodal ai assistant.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=gemini.google.com&sz=128" alt="Gemini logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">G</span></span></div>
+  <h3><a href="https://gemini.google.com/" target="_blank" rel="nofollow noopener">Gemini</a></h3>
+  <p>Google&#x27;s multimodal AI assistant.</p>
+  <div class="meta"><span class="pill">AI</span><span class="price">Freemium</span><span class="stars">★ 4.7</span></div>
+  <a class="visit" href="https://gemini.google.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Analytics" data-search="mixpanel mixpanel.com analytics product analytics for user insights.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=mixpanel.com&sz=128" alt="Mixpanel logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">M</span></span></div>
+  <h3><a href="https://mixpanel.com/" target="_blank" rel="nofollow noopener">Mixpanel</a></h3>
+  <p>Product analytics for user insights.</p>
+  <div class="meta"><span class="pill">Analytics</span><span class="price">Freemium</span><span class="stars">★ 4.6</span></div>
+  <a class="visit" href="https://mixpanel.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Communication" data-search="discord discord.com communication community chat for gamers and creators.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=discord.com&sz=128" alt="Discord logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">D</span></span></div>
+  <h3><a href="https://discord.com/" target="_blank" rel="nofollow noopener">Discord</a></h3>
+  <p>Community chat for gamers and creators.</p>
+  <div class="meta"><span class="pill">Communication</span><span class="price">Freemium</span><span class="stars">★ 4.7</span></div>
+  <a class="visit" href="https://discord.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Developer Tools" data-search="github github.com developer tools code hosting, reviews and ci for developers.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=github.com&sz=128" alt="GitHub logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">G</span></span></div>
+  <h3><a href="https://github.com/" target="_blank" rel="nofollow noopener">GitHub</a></h3>
+  <p>Code hosting, reviews and CI for developers.</p>
+  <div class="meta"><span class="pill">Developer Tools</span><span class="price">Freemium</span><span class="stars">★ 4.9</span></div>
+  <a class="visit" href="https://github.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Design" data-search="figma figma.com design collaborative interface design tool.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=figma.com&sz=128" alt="Figma logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">F</span></span></div>
+  <h3><a href="https://figma.com/" target="_blank" rel="nofollow noopener">Figma</a></h3>
+  <p>Collaborative interface design tool.</p>
+  <div class="meta"><span class="pill">Design</span><span class="price">Freemium</span><span class="stars">★ 4.9</span></div>
+  <a class="visit" href="https://figma.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="E-commerce" data-search="etsy etsy.com e-commerce marketplace for handmade and vintage goods.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=etsy.com&sz=128" alt="Etsy logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">E</span></span></div>
+  <h3><a href="https://etsy.com/" target="_blank" rel="nofollow noopener">Etsy</a></h3>
+  <p>Marketplace for handmade and vintage goods.</p>
+  <div class="meta"><span class="pill">E-commerce</span><span class="price">Paid</span><span class="stars">★ 4.6</span></div>
+  <a class="visit" href="https://etsy.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="E-commerce" data-search="amazon seller sell.amazon.com e-commerce sell products to millions of amazon customers.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=sell.amazon.com&sz=128" alt="Amazon Seller logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">A</span></span></div>
+  <h3><a href="https://sell.amazon.com/" target="_blank" rel="nofollow noopener">Amazon Seller</a></h3>
+  <p>Sell products to millions of Amazon customers.</p>
+  <div class="meta"><span class="pill">E-commerce</span><span class="price">Paid</span><span class="stars">★ 4.4</span></div>
+  <a class="visit" href="https://sell.amazon.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Productivity" data-search="airtable airtable.com productivity spreadsheet-database hybrid for any workflow.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=airtable.com&sz=128" alt="Airtable logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">A</span></span></div>
+  <h3><a href="https://airtable.com/" target="_blank" rel="nofollow noopener">Airtable</a></h3>
+  <p>Spreadsheet-database hybrid for any workflow.</p>
+  <div class="meta"><span class="pill">Productivity</span><span class="price">Freemium</span><span class="stars">★ 4.7</span></div>
+  <a class="visit" href="https://airtable.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Analytics" data-search="plausible plausible.io analytics privacy-friendly, lightweight web analytics.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=plausible.io&sz=128" alt="Plausible logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">P</span></span></div>
+  <h3><a href="https://plausible.io/" target="_blank" rel="nofollow noopener">Plausible</a></h3>
+  <p>Privacy-friendly, lightweight web analytics.</p>
+  <div class="meta"><span class="pill">Analytics</span><span class="price">Paid</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://plausible.io/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="E-commerce" data-search="woocommerce woocommerce.com e-commerce open-source e-commerce for wordpress.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=woocommerce.com&sz=128" alt="WooCommerce logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">W</span></span></div>
+  <h3><a href="https://woocommerce.com/" target="_blank" rel="nofollow noopener">WooCommerce</a></h3>
+  <p>Open-source e-commerce for WordPress.</p>
+  <div class="meta"><span class="pill">E-commerce</span><span class="price">Free</span><span class="stars">★ 4.6</span></div>
+  <a class="visit" href="https://woocommerce.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Productivity" data-search="todoist todoist.com productivity task manager for personal and team productivity.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=todoist.com&sz=128" alt="Todoist logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">T</span></span></div>
+  <h3><a href="https://todoist.com/" target="_blank" rel="nofollow noopener">Todoist</a></h3>
+  <p>Task manager for personal and team productivity.</p>
+  <div class="meta"><span class="pill">Productivity</span><span class="price">Freemium</span><span class="stars">★ 4.7</span></div>
+  <a class="visit" href="https://todoist.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Finance" data-search="revolut revolut.com finance banking, cards and investing in one app.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=revolut.com&sz=128" alt="Revolut logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">R</span></span></div>
+  <h3><a href="https://revolut.com/" target="_blank" rel="nofollow noopener">Revolut</a></h3>
+  <p>Banking, cards and investing in one app.</p>
+  <div class="meta"><span class="pill">Finance</span><span class="price">Freemium</span><span class="stars">★ 4.6</span></div>
+  <a class="visit" href="https://revolut.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="E-commerce" data-search="shopify shopify.com e-commerce build and run your online store.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=shopify.com&sz=128" alt="Shopify logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">S</span></span></div>
+  <h3><a href="https://shopify.com/" target="_blank" rel="nofollow noopener">Shopify</a></h3>
+  <p>Build and run your online store.</p>
+  <div class="meta"><span class="pill">E-commerce</span><span class="price">Paid</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://shopify.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="AI" data-search="perplexity perplexity.ai ai ai answer engine with cited sources.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=perplexity.ai&sz=128" alt="Perplexity logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">P</span></span></div>
+  <h3><a href="https://perplexity.ai/" target="_blank" rel="nofollow noopener">Perplexity</a></h3>
+  <p>AI answer engine with cited sources.</p>
+  <div class="meta"><span class="pill">AI</span><span class="price">Freemium</span><span class="stars">★ 4.7</span></div>
+  <a class="visit" href="https://perplexity.ai/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Finance" data-search="quickbooks quickbooks.intuit.com finance accounting software for small businesses.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=quickbooks.intuit.com&sz=128" alt="QuickBooks logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">Q</span></span></div>
+  <h3><a href="https://quickbooks.intuit.com/" target="_blank" rel="nofollow noopener">QuickBooks</a></h3>
+  <p>Accounting software for small businesses.</p>
+  <div class="meta"><span class="pill">Finance</span><span class="price">Paid</span><span class="stars">★ 4.5</span></div>
+  <a class="visit" href="https://quickbooks.intuit.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Developer Tools" data-search="linear linear.app developer tools fast issue tracking for product teams.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=linear.app&sz=128" alt="Linear logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">L</span></span></div>
+  <h3><a href="https://linear.app/" target="_blank" rel="nofollow noopener">Linear</a></h3>
+  <p>Fast issue tracking for product teams.</p>
+  <div class="meta"><span class="pill">Developer Tools</span><span class="price">Freemium</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://linear.app/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Finance" data-search="stripe stripe.com finance payments infrastructure for internet businesses.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=stripe.com&sz=128" alt="Stripe logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">S</span></span></div>
+  <h3><a href="https://stripe.com/" target="_blank" rel="nofollow noopener">Stripe</a></h3>
+  <p>Payments infrastructure for internet businesses.</p>
+  <div class="meta"><span class="pill">Finance</span><span class="price">Paid</span><span class="stars">★ 4.9</span></div>
+  <a class="visit" href="https://stripe.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Automation" data-search="zapier zapier.com automation connect apps and automate workflows.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=zapier.com&sz=128" alt="Zapier logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">Z</span></span></div>
+  <h3><a href="https://zapier.com/" target="_blank" rel="nofollow noopener">Zapier</a></h3>
+  <p>Connect apps and automate workflows.</p>
+  <div class="meta"><span class="pill">Automation</span><span class="price">Freemium</span><span class="stars">★ 4.7</span></div>
+  <a class="visit" href="https://zapier.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Marketing" data-search="semrush semrush.com marketing seo and competitive marketing toolkit.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=semrush.com&sz=128" alt="Semrush logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">S</span></span></div>
+  <h3><a href="https://semrush.com/" target="_blank" rel="nofollow noopener">Semrush</a></h3>
+  <p>SEO and competitive marketing toolkit.</p>
+  <div class="meta"><span class="pill">Marketing</span><span class="price">Paid</span><span class="stars">★ 4.7</span></div>
+  <a class="visit" href="https://semrush.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Design" data-search="webflow webflow.com design visual website builder with cms power.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=webflow.com&sz=128" alt="Webflow logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">W</span></span></div>
+  <h3><a href="https://webflow.com/" target="_blank" rel="nofollow noopener">Webflow</a></h3>
+  <p>Visual website builder with CMS power.</p>
+  <div class="meta"><span class="pill">Design</span><span class="price">Paid</span><span class="stars">★ 4.7</span></div>
+  <a class="visit" href="https://webflow.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Marketing" data-search="ahrefs ahrefs.com marketing seo tools for backlinks, keywords and audits.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=ahrefs.com&sz=128" alt="Ahrefs logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">A</span></span></div>
+  <h3><a href="https://ahrefs.com/" target="_blank" rel="nofollow noopener">Ahrefs</a></h3>
+  <p>SEO tools for backlinks, keywords and audits.</p>
+  <div class="meta"><span class="pill">Marketing</span><span class="price">Paid</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://ahrefs.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Productivity" data-search="asana asana.com productivity work management for teams and goals.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=asana.com&sz=128" alt="Asana logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">A</span></span></div>
+  <h3><a href="https://asana.com/" target="_blank" rel="nofollow noopener">Asana</a></h3>
+  <p>Work management for teams and goals.</p>
+  <div class="meta"><span class="pill">Productivity</span><span class="price">Freemium</span><span class="stars">★ 4.6</span></div>
+  <a class="visit" href="https://asana.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Developer Tools" data-search="gitlab gitlab.com developer tools devsecops platform for the full lifecycle.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=gitlab.com&sz=128" alt="GitLab logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">G</span></span></div>
+  <h3><a href="https://gitlab.com/" target="_blank" rel="nofollow noopener">GitLab</a></h3>
+  <p>DevSecOps platform for the full lifecycle.</p>
+  <div class="meta"><span class="pill">Developer Tools</span><span class="price">Freemium</span><span class="stars">★ 4.7</span></div>
+  <a class="visit" href="https://gitlab.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Design" data-search="canva canva.com design design anything with templates and ai tools.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=canva.com&sz=128" alt="Canva logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">C</span></span></div>
+  <h3><a href="https://canva.com/" target="_blank" rel="nofollow noopener">Canva</a></h3>
+  <p>Design anything with templates and AI tools.</p>
+  <div class="meta"><span class="pill">Design</span><span class="price">Freemium</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://canva.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Automation" data-search="make make.com automation visual automation for complex workflows.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=make.com&sz=128" alt="Make logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">M</span></span></div>
+  <h3><a href="https://make.com/" target="_blank" rel="nofollow noopener">Make</a></h3>
+  <p>Visual automation for complex workflows.</p>
+  <div class="meta"><span class="pill">Automation</span><span class="price">Freemium</span><span class="stars">★ 4.7</span></div>
+  <a class="visit" href="https://make.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Communication" data-search="telegram telegram.org communication fast, secure messaging across devices.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=telegram.org&sz=128" alt="Telegram logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">T</span></span></div>
+  <h3><a href="https://telegram.org/" target="_blank" rel="nofollow noopener">Telegram</a></h3>
+  <p>Fast, secure messaging across devices.</p>
+  <div class="meta"><span class="pill">Communication</span><span class="price">Free</span><span class="stars">★ 4.7</span></div>
+  <a class="visit" href="https://telegram.org/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Design" data-search="framer framer.com design design and publish stunning websites.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=framer.com&sz=128" alt="Framer logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">F</span></span></div>
+  <h3><a href="https://framer.com/" target="_blank" rel="nofollow noopener">Framer</a></h3>
+  <p>Design and publish stunning websites.</p>
+  <div class="meta"><span class="pill">Design</span><span class="price">Freemium</span><span class="stars">★ 4.7</span></div>
+  <a class="visit" href="https://framer.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Automation" data-search="n8n n8n.io automation workflow automation with ai and code.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=n8n.io&sz=128" alt="n8n logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">N</span></span></div>
+  <h3><a href="https://n8n.io/" target="_blank" rel="nofollow noopener">n8n</a></h3>
+  <p>Workflow automation with AI and code.</p>
+  <div class="meta"><span class="pill">Automation</span><span class="price">Freemium</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://n8n.io/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="AI" data-search="midjourney midjourney.com ai ai image generation for creators.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=midjourney.com&sz=128" alt="Midjourney logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">M</span></span></div>
+  <h3><a href="https://midjourney.com/" target="_blank" rel="nofollow noopener">Midjourney</a></h3>
+  <p>AI image generation for creators.</p>
+  <div class="meta"><span class="pill">AI</span><span class="price">Paid</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://midjourney.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Analytics" data-search="hotjar hotjar.com analytics heatmaps and session recordings.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=hotjar.com&sz=128" alt="Hotjar logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">H</span></span></div>
+  <h3><a href="https://hotjar.com/" target="_blank" rel="nofollow noopener">Hotjar</a></h3>
+  <p>Heatmaps and session recordings.</p>
+  <div class="meta"><span class="pill">Analytics</span><span class="price">Freemium</span><span class="stars">★ 4.6</span></div>
+  <a class="visit" href="https://hotjar.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Communication" data-search="microsoft teams microsoft.com communication chat, meetings and files for work teams.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=microsoft.com&sz=128" alt="Microsoft Teams logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">M</span></span></div>
+  <h3><a href="https://microsoft.com/" target="_blank" rel="nofollow noopener">Microsoft Teams</a></h3>
+  <p>Chat, meetings and files for work teams.</p>
+  <div class="meta"><span class="pill">Communication</span><span class="price">Freemium</span><span class="stars">★ 4.5</span></div>
+  <a class="visit" href="https://microsoft.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="AI" data-search="chatgpt chatgpt.com ai ai assistant for writing, coding and analysis.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=chatgpt.com&sz=128" alt="ChatGPT logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">C</span></span></div>
+  <h3><a href="https://chatgpt.com/" target="_blank" rel="nofollow noopener">ChatGPT</a></h3>
+  <p>AI assistant for writing, coding and analysis.</p>
+  <div class="meta"><span class="pill">AI</span><span class="price">Freemium</span><span class="stars">★ 4.9</span></div>
+  <a class="visit" href="https://chatgpt.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Productivity" data-search="notion notion.so productivity notes, docs and wikis in one workspace.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=notion.so&sz=128" alt="Notion logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">N</span></span></div>
+  <h3><a href="https://notion.so/" target="_blank" rel="nofollow noopener">Notion</a></h3>
+  <p>Notes, docs and wikis in one workspace.</p>
+  <div class="meta"><span class="pill">Productivity</span><span class="price">Freemium</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://notion.so/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Finance" data-search="wise wise.com finance international money transfers at real rates.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=wise.com&sz=128" alt="Wise logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">W</span></span></div>
+  <h3><a href="https://wise.com/" target="_blank" rel="nofollow noopener">Wise</a></h3>
+  <p>International money transfers at real rates.</p>
+  <div class="meta"><span class="pill">Finance</span><span class="price">Freemium</span><span class="stars">★ 4.7</span></div>
+  <a class="visit" href="https://wise.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Developer Tools" data-search="netlify netlify.com developer tools build and deploy modern web projects.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=netlify.com&sz=128" alt="Netlify logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">N</span></span></div>
+  <h3><a href="https://netlify.com/" target="_blank" rel="nofollow noopener">Netlify</a></h3>
+  <p>Build and deploy modern web projects.</p>
+  <div class="meta"><span class="pill">Developer Tools</span><span class="price">Freemium</span><span class="stars">★ 4.7</span></div>
+  <a class="visit" href="https://netlify.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Analytics" data-search="google analytics analytics.google.com analytics measure traffic and user behavior.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=analytics.google.com&sz=128" alt="Google Analytics logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">G</span></span></div>
+  <h3><a href="https://analytics.google.com/" target="_blank" rel="nofollow noopener">Google Analytics</a></h3>
+  <p>Measure traffic and user behavior.</p>
+  <div class="meta"><span class="pill">Analytics</span><span class="price">Free</span><span class="stars">★ 4.7</span></div>
+  <a class="visit" href="https://analytics.google.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="AI" data-search="claude claude.ai ai ai assistant known for long-context reasoning.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=claude.ai&sz=128" alt="Claude logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">C</span></span></div>
+  <h3><a href="https://claude.ai/" target="_blank" rel="nofollow noopener">Claude</a></h3>
+  <p>AI assistant known for long-context reasoning.</p>
+  <div class="meta"><span class="pill">AI</span><span class="price">Freemium</span><span class="stars">★ 4.8</span></div>
+  <a class="visit" href="https://claude.ai/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article>
+<article class="card" data-cat="Marketing" data-search="hubspot hubspot.com marketing crm, marketing and sales in one platform.">
+  <div class="card-top"><span class="logo"><img src="https://www.google.com/s2/favicons?domain=hubspot.com&sz=128" alt="HubSpot logo" loading="lazy" onerror="this.remove()"><span class="initial" style="color:#4ade80">H</span></span></div>
+  <h3><a href="https://hubspot.com/" target="_blank" rel="nofollow noopener">HubSpot</a></h3>
+  <p>CRM, marketing and sales in one platform.</p>
+  <div class="meta"><span class="pill">Marketing</span><span class="price">Freemium</span><span class="stars">★ 4.7</span></div>
+  <a class="visit" href="https://hubspot.com/" target="_blank" rel="nofollow noopener">Visit website →</a>
+</article></div>
+<p class="sub hidden" id="noResults" style="margin-top:24px">No products match your search.</p>
+</div></section>
+
+<section id="submit"><div class="wrap">
+<h2 class="sec">Submit your product</h2>
+<p class="sub">Get listed on AIProductListing and reach founders, makers and early users.</p>
+<form class="submit" onsubmit="event.preventDefault();this.innerHTML='<h3>Thanks! Your submission was received.</h3><p class=sub>Our team reviews new listings within a few days.</p>'">
+<input required placeholder="Product name"><input required type="url" placeholder="Website URL (https://…)">
+<select required><option value="">Select category</option><option>AI</option><option>AI Tools</option><option>Analytics</option><option>Automation</option><option>Communication</option><option>Design</option><option>Developer Tools</option><option>E-commerce</option><option>Finance</option><option>Marketing</option><option>Productivity</option><option>SaaS Directory</option><option>Video Tools</option><option>Web Tools</option></select>
+<textarea rows="4" placeholder="Short description of your product"></textarea>
+<input type="email" required placeholder="Your email">
+<button class="btn" type="submit">Submit for review</button></form>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<h2 class="sec">Pricing</h2><p class="sub">Simple plans for makers and growing products.</p>
+<div class="plans">
+<div class="plan"><h3>Free</h3><div class="amt">$0</div><ul><li>✓ 1 product listing</li><li>✓ Category placement</li><li>✓ Community reviews</li></ul><a class="btn" href="#submit">Start free</a></div>
+<div class="plan"><h3>Pro</h3><div class="amt">$5<span style="font-size:16px">/mo</span></div><ul><li>✓ 3 product listings</li><li>✓ Priority review</li><li>✓ Analytics snapshot</li></ul><a class="btn" href="#submit">Choose Pro</a></div>
+<div class="plan"><h3>Premium</h3><div class="amt">$7<span style="font-size:16px">/mo</span></div><ul><li>✓ 10 product listings</li><li>✓ Homepage eligibility</li><li>✓ Team seats &amp; API access</li></ul><a class="btn" href="#submit">Choose Premium</a></div>
+<div class="plan"><h3>Lifetime</h3><div class="amt">$25</div><ul><li>✓ Unlimited listings</li><li>✓ Lifetime access</li><li>✓ Priority support</li></ul><a class="btn" href="#submit">Get Lifetime</a></div>
+</div></div></section>
+
+<section id="faq"><div class="wrap">
+<h2 class="sec">Frequently asked questions</h2><p class="sub">Everything about listing on AIProductListing.</p>
+<details><summary>Is it free to list my product?</summary><p>Yes. The free plan includes one listing with category placement and community reviews.</p></details>
+<details><summary>How long does review take?</summary><p>Most submissions are reviewed within a few business days. Pro and Premium plans get priority review.</p></details>
+<details><summary>Can I edit my listing later?</summary><p>Yes, you can update your product name, description, category and links at any time.</p></details>
+<details><summary>How are products ranked?</summary><p>Rankings combine community interest, listing quality and weekly activity on AIProductListing.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+<div class="foot">
+<div><a class="wordmark" href="#">AIProductListing</a><p style="margin-top:10px;max-width:300px">A premium directory for SaaS products, AI tools and websites.</p></div>
+<div><b style="color:var(--text)">Platform</b><a href="#top-picks">Top Websites</a><a href="#browse">Browse products</a><a href="#pricing">Pricing</a><a href="#submit">Submit product</a></div>
+<div><b style="color:var(--text)">Company</b><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Service</a><a href="#dmca">DMCA</a></div>
+</div>
+<div class="legal">
+<h3 id="about">About</h3><p>AIProductListing helps founders and makers discover, launch and grow software products. Listings of well-known products are for discovery only and do not imply affiliation.</p>
+<h3 id="contact">Contact</h3><p>Questions about a listing? Reach us through the submit form above and we will get back to you.</p>
+<h3 id="privacy">Privacy Policy</h3><p>We collect only the information you submit through our forms (product details and email) to review and publish listings. We do not sell personal data.</p>
+<h3 id="terms">Terms of Service</h3><p>By submitting a product you confirm you own it or have permission to list it, and that your listing is accurate and lawful. We may edit or remove listings that violate these terms.</p>
+<h3 id="dmca">DMCA</h3><p>If you believe content on AIProductListing infringes your copyright, contact us with the URL and proof of ownership and we will review and remove infringing material promptly.</p>
+<p style="margin-top:26px">© 2026 AIProductListing. All rights reserved.</p>
+</div></div></footer>
+
+<script>
+const search=document.getElementById('search'),cards=[...document.querySelectorAll('.card')],noRes=document.getElementById('noResults');
+let activeCat='All';
+function apply(){const q=search.value.trim().toLowerCase();let visible=0;
+cards.forEach(c=>{const okQ=!q||c.dataset.search.includes(q);
+const okC=activeCat==='All'||c.dataset.cat===activeCat||c.classList.contains('own');
+const show=okQ&&okC;c.classList.toggle('hidden',!show);if(show)visible++;});
+noRes.classList.toggle('hidden',visible>0);}
+search.addEventListener('input',apply);
+document.querySelectorAll('#pills button').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('#pills button').forEach(x=>x.classList.remove('active'));
+b.classList.add('active');activeCat=b.dataset.cat;apply();}));
+</script></body></html>
